@@ -22,7 +22,7 @@ def run_pipeline(source: str, language: str = "english") -> dict:
     action_item = extract_action_items(transcript)
     decisions = extract_key_decisions(transcript)
     questions = extract_questions(transcript)
-    rag_chain = build_rag_chain(transcript)
+    rag_chain = build_rag_chain(transcript_data)
 
     return {
         "title": title,

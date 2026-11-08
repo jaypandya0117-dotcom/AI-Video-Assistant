@@ -2,17 +2,34 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 from core.llm import get_chat_model
-from core.vector_store import build_vector_store, load_vector_store, get_retriever
+from core.transcript import Transcript, format_timestamp
+from core.vector_store import (
+    build_vector_store,
+    build_vector_store_from_transcript,
+    load_vector_store,
+    get_retriever,
+)
 
 def get_llm():
     return get_chat_model(temperature=0.3)
 
 def format_docs(docs):
-    return "\n\n".join([doc.page_content for doc in docs])
+    """Join retrieved chunks; prefix each with its time span when known."""
+    parts = []
+    for doc in docs:
+        start, end = doc.metadata.get("start"), doc.metadata.get("end")
+        if start is not None and end is not None:
+            parts.append(f"[{format_timestamp(start)}–{format_timestamp(end)}] {doc.page_content}")
+        else:
+            parts.append(doc.page_content)
+    return "\n\n".join(parts)
 
-def build_rag_chain(transcript:str):
+def build_rag_chain(transcript: str | Transcript):
 
-    vector_store = build_vector_store(transcript)
+    if isinstance(transcript, Transcript):
+        vector_store = build_vector_store_from_transcript(transcript)
+    else:
+        vector_store = build_vector_store(transcript)
 
     retriever = get_retriever(vector_store, k = 4)
 
