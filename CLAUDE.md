@@ -9,9 +9,9 @@ Baseline paper #1: "Intra-Video Temporal-Aware RAG" (Shafiq et al., CMC 2026), h
 
 ## Stack
 - LangChain (LCEL); the LLM goes through `init_chat_model`
-- LLM: was `mistral-small-2603`. **Must migrate off Mistral** (free usage ended Nov 2026), so keep the LLM swappable through config.
+- LLM: Google Gemini (`gemini-3.6-flash`, free tier), migrated off Mistral in Nov 2026. All LLM access goes through `core/llm.py` (`get_chat_model()`); provider/model are set in `.env` (`LLM_PROVIDER`, `LLM_MODEL`), so keep it swappable and never instantiate a provider class directly.
 - ChromaDB vector store, HuggingFace embeddings
-- Whisper ASR (keep **word/segment-level timestamps**, because the graph needs them)
+- Whisper ASR (keep **word/segment-level timestamps**, because the graph needs them). `core/transcriber.py` produces a typed `Transcript` (`core/transcript.py`) with absolute word/segment times, cached as JSON in `transcripts/`. Runs on CUDA (GTX 1650, fp32, `small`) when available.
 - Sarvam AI for Hindi/Hinglish (this replaced deep-translator)
 - yt-dlp + ffmpeg for ingestion
 - Streamlit UI (`app.py`: dark theme, tabbed results, RAG chat in session state)
