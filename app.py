@@ -3,8 +3,7 @@ from dotenv import load_dotenv
 load_dotenv()
 import os
 
-from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
+from core.transcriber import transcribe_source
 from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 from core.rag_engine import build_rag_chain, ask_question
@@ -16,8 +15,8 @@ os.environ["PATH"] += os.pathsep + r"D:\MTech\Minor_project\ffmpeg-9.0.1-essenti
 # Pipeline
 # ----------------------------------------------------------------------------
 def run_pipeline(source: str, language: str = "english") -> dict:
-    chunks = process_input(source)
-    transcript = transcribe_all(chunks, language)
+    transcript_data = transcribe_source(source, language)
+    transcript = transcript_data.text
     title = generate_title(transcript)
     summary = summarize(transcript)
     action_item = extract_action_items(transcript)
@@ -28,6 +27,7 @@ def run_pipeline(source: str, language: str = "english") -> dict:
     return {
         "title": title,
         "transcript": transcript,
+        "transcript_data": transcript_data,
         "summary": summary,
         "action_items": action_item,
         "key_decisions": decisions,
