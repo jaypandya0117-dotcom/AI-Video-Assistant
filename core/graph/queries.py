@@ -153,6 +153,15 @@ class GraphIndex:
             return []
         return [e for e, score in zip(ids, scores) if score >= best - ENTITY_TIE_MARGIN]
 
+    def entity_forms(self) -> dict[str, list[str]]:
+        """Every entity's name and aliases (for spotting entities in a question)."""
+        nodes = self.graph.nodes
+        return {e: [nodes[e]["name"], *nodes[e]["aliases"]] for e in self.entity_names}
+
+    def label_names(self, node_type: NodeType) -> dict[str, str]:
+        """Concept or Attribute node id -> label."""
+        return dict(self._labels[node_type])
+
     def resolve_entities(self, texts: Iterable[str]) -> set[str]:
         return {e for t in texts for e in self.resolve_entity(t)}
 
