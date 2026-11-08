@@ -12,6 +12,7 @@ from core.llm import get_chat_model
 
 # Bump when the prompt or output model changes; cached extractions are then redone.
 EXTRACTION_PROMPT_VERSION = "v1"
+MAX_EXTRACTION_ATTEMPTS = 3
 
 SYSTEM_PROMPT = """You build a knowledge index of a lecture from its transcript.
 Given one segment of the transcript, list the entities it talks about.
@@ -52,9 +53,29 @@ class LLMEntityExtractor:
             [("system", SYSTEM_PROMPT), ("human", "Transcript segment:\n\n{text}")]
         )
         self._chain = prompt | llm.with_structured_output(WindowExtraction)
+        self._prompt, self._llm = prompt, llm
+        self._fallback = None
+
+    def _invoke_fallback(self, text: str):
+        """Some models occasionally answer in prose instead of calling the output
+        tool (seen with gpt-oss on Groq). JSON-schema mode constrains the output."""
+        if self._fallback is None:
+            self._fallback = self._prompt | self._llm.with_structured_output(WindowExtraction, method="json_schema")
+        return self._fallback.invoke({"text": text})
 
     def extract(self, text: str) -> WindowExtraction:
-        result = self._chain.invoke({"text": text})
+        # Malformed structured output is intermittent: alternate tool calling and
+        # JSON-schema mode for a few attempts before giving up.
+        first_error: Exception | None = None
+        for attempt in range(MAX_EXTRACTION_ATTEMPTS):
+            try:
+                result = (self._chain.invoke({"text": text}) if attempt % 2 == 0
+                          else self._invoke_fallback(text))
+                break
+            except Exception as e:
+                first_error = first_error or e
+        else:
+            raise first_error
         if result is None:
             return WindowExtraction()
         if isinstance(result, WindowExtraction):

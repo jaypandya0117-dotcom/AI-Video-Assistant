@@ -1,0 +1,507 @@
+{
+ "source": "https://youtu.be/SXnHqFGLNxA",
+ "llm": "openai/gpt-oss-120b",
+ "baseline_settings": {
+  "embedding": "BAAI/bge-base-en-v1.5",
+  "cross_encoder": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "top_k": 10,
+  "rerank_m": 8,
+  "final_l": 4,
+  "window_tolerance_s": 30.0
+ },
+ "hits": {
+  "plain-rag": 5,
+  "tarag": 5,
+  "tarag-oracle": 5,
+  "graph-rag": 7
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "type": "temporal: after + context (repeated entity)",
+   "question": "What did the lecture move on to after gradient descent was linked with partial derivatives?",
+   "gold_span": [
+    1076,
+    1125
+   ],
+   "gold_answer": "It moves from the maths tools to building a neural network: neurons are simple functions organised in layers, and the forward pass (from 17:56/18:14).",
+   "route": "temporal",
+   "route_reason": "temporal: after 'Gradient Descent'",
+   "masked": "What did the lecture move on to after X was linked with X?",
+   "anchor_time": 1063.08,
+   "graph_facts": [
+    "'Gradient Descent' is mentioned 10 time(s): 02:57, 05:23, 06:49, 09:23, 17:43, 23:51, 25:58, 30:35, 39:35, 42:23",
+    "The mention this question refers to: 'graded descent' at 17:43 (chosen by embedding)",
+    "Mentioned in the same passage: Chain Rule, Neural Network, Partial Derivative, Slope",
+    "Mentioned next, after 'Gradient Descent' (17:43), in order: Slope (17:45), Chain Rule (17:53), Neural Network (18:08), Neuron (18:22), layers (18:24), Forward Pass (18:39)"
+   ],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "17:37-18:13",
+      "23:42-24:14",
+      "30:16-30:52",
+      "17:11-17:40"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "After covering gradient descent and partial derivatives, the lecture moved on to the **chain rule**, explaining how it lets us “trace blame” through a long chain of operations. (See 17:37 – 18:13)",
+     "answer_seconds": 7.0
+    },
+    "tarag": {
+     "chunks": [
+      "05:13-05:43",
+      "06:44-07:18",
+      "07:14-07:46",
+      "17:37-18:13"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "After connecting gradient descent to partial derivatives, the lecture moved on to explain the intuition behind partial derivatives—showing that you treat each “knob” (parameter) separately, compute its individual slope, adjust it, and then proceed to the next parameter.",
+     "answer_seconds": 6.23
+    },
+    "tarag-oracle": {
+     "chunks": [
+      "17:11-17:40",
+      "17:37-18:13"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 2,
+     "answer": "After covering gradient descent and partial derivatives, the lecture moved on to applying the **chain rule** so it could “trace blame through a long chain,” and then used those tools to start building a functioning AI brain that learns in real time. (See 17:37–18:13).",
+     "answer_seconds": 5.94
+    },
+    "graph-rag": {
+     "chunks": [
+      "17:37-18:13",
+      "18:08-18:42",
+      "18:39-19:16",
+      "19:11-19:45"
+     ],
+     "hit": true,
+     "hit_chunks": 3,
+     "n_chunks": 4,
+     "answer": "After discussing gradient descent together with partial derivatives, the lecture moved on to the **chain rule** (mentioned at 17:53).",
+     "answer_seconds": 5.95
+    }
+   }
+  },
+  {
+   "id": "Q2",
+   "type": "temporal: last mention (repeated entity)",
+   "question": "What was said the last time the chain rule came up?",
+   "gold_span": [
+    2438,
+    2446
+   ],
+   "gold_answer": "Real networks have many more layers and neurons; the process is the same, the chain for the chain rule just gets much longer (40:42).",
+   "route": "temporal",
+   "route_reason": "temporal: around 'Chain Rule' (mention #-1)",
+   "masked": "What was said the last time X came up?",
+   "anchor_time": 2443.5,
+   "graph_facts": [
+    "'Chain Rule' is mentioned 12 time(s): 00:16, 13:47, 16:25, 17:07, 17:29, 17:53, 23:53, 23:59, 26:37, 27:40, 28:15, 40:43",
+    "The mention this question refers to: 'chain rule' at 40:43 (chosen by ordinal)",
+    "Mentioned in the same passage: activation functions, hidden neurons, layers"
+   ],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "13:39-14:17",
+      "23:42-24:14",
+      "16:02-16:40",
+      "16:36-17:13"
+     ],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 4,
+     "answer": "The last time the chain rule was mentioned was at **23:42 – 24:14**. The speaker said:\n\n> “Now for the aha moment. We're going to take all the tools we've learned—gradient descent, partial derivatives, **and chain rule**—and unleash them on this network. **Remember the blame game with the chain rule?** That whole idea of tracing responsibility back through a complex chain of events.”",
+     "answer_seconds": 6.47
+    },
+    "tarag": {
+     "chunks": [
+      "13:39-14:17",
+      "23:42-24:14",
+      "26:15-26:43",
+      "27:13-27:52"
+     ],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 4,
+     "answer": "The last time the chain rule was mentioned was at **27:13 – 27:52**, when the speaker said:\n\n> “This means **more chain rule steps**.”",
+     "answer_seconds": 5.51
+    },
+    "tarag-oracle": {
+     "chunks": [],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 0,
+     "answer": "I could not find this information in the transcript.",
+     "answer_seconds": 5.37
+    },
+    "graph-rag": {
+     "chunks": [
+      "39:51-40:23",
+      "40:21-40:52",
+      "40:49-41:14",
+      "41:11-41:43"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "The last time the chain rule was mentioned (at **40:43**) the lecturer said that, because real networks have many more layers and neurons, **“the chain for the chain rule gets much, much longer, but the process, though, is identical.”**",
+     "answer_seconds": 6.64
+    }
+   }
+  },
+  {
+   "id": "Q3",
+   "type": "temporal: first mention",
+   "question": "When is the learning rate first introduced?",
+   "gold_span": [
+    255,
+    267
+   ],
+   "gold_answer": "Around 04:21, in the gradient descent walk-through on f(x)=x^2: a small step size called the learning rate, 0.1.",
+   "route": "temporal",
+   "route_reason": "temporal: around 'Learning Rate' (mention #1)",
+   "masked": "When is X first introduced?",
+   "anchor_time": 261.08,
+   "graph_facts": [
+    "'Learning Rate' is mentioned 10 time(s): 04:21, 09:55, 10:42, 17:24, 30:38, 30:45, 30:54, 31:05, 36:08, 36:16",
+    "The mention this question refers to: 'step size, which we call the learning rate' at 04:21 (chosen by ordinal)",
+    "Mentioned in the same passage: Error, Gradient, Iteration, Step Size"
+   ],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "04:12-04:51",
+      "32:38-33:14",
+      "37:56-38:26",
+      "35:44-36:20"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "The learning rate is first introduced at **04:12** (in the segment [04:12–04:51]), where the speaker says “we’ll use a small step size, which we call the learning rate of 0.1.”",
+     "answer_seconds": 5.69
+    },
+    "tarag": {
+     "chunks": [
+      "04:12-04:51",
+      "10:41-11:16",
+      "30:16-30:52",
+      "30:49-31:29"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "The learning rate is first introduced at **04:12** in the lecture, where the speaker says: “we’ll use a small step size, which we call the learning rate of 0.1.”",
+     "answer_seconds": 5.98
+    },
+    "tarag-oracle": {
+     "chunks": [
+      "04:12-04:51"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 1,
+     "answer": "The learning rate is first introduced at **04:12** in the lecture, when the speaker says: “we’ll use a small step size, which we call the learning rate of 0.1.”",
+     "answer_seconds": 5.83
+    },
+    "graph-rag": {
+     "chunks": [
+      "03:16-03:48",
+      "03:44-04:15",
+      "04:12-04:51",
+      "04:45-05:16"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "The learning rate is first introduced at **04:21** in the lecture.",
+     "answer_seconds": 6.01
+    }
+   }
+  },
+  {
+   "id": "Q4",
+   "type": "temporal: before",
+   "question": "What did the lecturer do just before calculating the total squared error?",
+   "gold_span": [
+    1308,
+    1382
+   ],
+   "gold_answer": "Compared the network's predictions with the true answers (errors of 13, 19 and 2) and explained why the differences are squared: errors become positive and big mistakes are punished (21:48-23:02).",
+   "route": "content",
+   "route_reason": "content question",
+   "masked": "What did the lecturer do just before calculating X?",
+   "anchor_time": 1363.5,
+   "graph_facts": [],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "22:43-23:14",
+      "23:12-23:48",
+      "09:09-09:40",
+      "27:49-28:21"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "Just before computing the total squared error, the lecturer explained why we square the individual errors—pointing out that squaring turns a negative error into a positive value and heavily penalizes larger mistakes (e.g., –13 → 169, –19 → 361, –2 → 4). He then said, “So let’s calculate the total squared error…”【22:43‑23:14】.",
+     "answer_seconds": 6.41
+    },
+    "tarag": {
+     "chunks": [
+      "22:43-23:14",
+      "23:12-23:48",
+      "34:45-35:16",
+      "35:14-35:46"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "Just before computing the total squared error, the lecturer explained that squaring each error turns a negative error into a positive value and heavily penalizes larger mistakes (e.g., a small error of 2 becomes 4, while a large error of 19 becomes 361). He then said, “So let’s calculate the total squared error… we take each of our differences, square them, and add them up.” [22:43–23:14]",
+     "answer_seconds": 5.76
+    },
+    "tarag-oracle": {
+     "chunks": [
+      "22:43-23:14",
+      "23:12-23:48"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 2,
+     "answer": "Just before computing the total squared error, the lecturer explained why we square the individual errors: squaring turns each negative error into a positive number (e.g., –13 becomes 169) and heavily penalizes larger mistakes (a 2‑error becomes 4, while a 19‑error becomes 361). This set‑up led into the calculation of the total squared error.",
+     "answer_seconds": 6.17
+    },
+    "graph-rag": {
+     "chunks": [
+      "22:43-23:14",
+      "23:12-23:48",
+      "09:09-09:40",
+      "27:49-28:21"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "Just before computing the total squared error, the lecturer explained why we square the individual errors: squaring turns a negative error into a positive value and heavily penalizes larger mistakes (e.g., –13 → 169, –19 → 361, –2 → 4). He gave those examples and then said, “So let’s calculate the total squared error…”.",
+     "answer_seconds": 6.54
+    }
+   }
+  },
+  {
+   "id": "Q5",
+   "type": "temporal: after the 2nd mention (repeated entity)",
+   "question": "What comes after the second mention of back propagation?",
+   "gold_span": [
+    1771,
+    1840
+   ],
+   "gold_answer": "After 'This is back propagation' (29:22): the gradients are computed systematically backwards through the network (backward pass), then one gradient descent step with learning rate 0.0001 (29:31-30:40).",
+   "route": "temporal",
+   "route_reason": "temporal: after 'Backpropagation' (mention #2)",
+   "masked": "What comes after the second mention of X?",
+   "anchor_time": 1762.8,
+   "graph_facts": [
+    "'Backpropagation' is mentioned 5 time(s): 00:12, 29:22, 29:58, 39:34, 42:19",
+    "The mention this question refers to: 'This is back propagation' at 29:22 (chosen by ordinal)",
+    "Mentioned in the same passage: Gradient, Weight",
+    "This discussion of 'Backpropagation' runs from 29:22 to 30:00",
+    "Mentioned next, after 'Backpropagation' (30:00), in order: Error signal (30:01), Gradient (30:09), Weight w5 (30:12), Weight w4 (30:13), Weight w3 (30:14), Hidden Unit Activation (30:18)"
+   ],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "29:50-30:19",
+      "20:12-20:46",
+      "40:21-40:52",
+      "41:38-42:24"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "The second time “back propagation” is mentioned (at 41:38–42:24), the lecturer follows it with the next step in the loop: **“Four, gradient descent.”**",
+     "answer_seconds": 5.37
+    },
+    "tarag": {
+     "chunks": [
+      "19:11-19:45",
+      "20:12-20:46",
+      "28:56-29:29",
+      "29:50-30:19"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 4,
+     "answer": "After the second mention of back‑propagation (at 29:50 – 30:19), the lecture continues by showing the actual gradient calculations: it starts with the initial gradient of 26, assigns “blame” to the output‑layer weights W5, W4 and W3, and then propagates that blame backward to compute the blame for the hidden neurons H1 and H2.",
+     "answer_seconds": 6.06
+    },
+    "tarag-oracle": {
+     "chunks": [
+      "28:56-29:29",
+      "29:26-29:51",
+      "29:50-30:19"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 3,
+     "answer": "The second time “back propagation” is mentioned (around **29:50 – 30:19**), the lecturer continues with:\n\n> “So here are all the calculations in one place. We start with that initial gradient of 26 – blame for W5, W4, and W3. Then we propagate that blame back to find the blame for H1 and H2.”",
+     "answer_seconds": 6.48
+    },
+    "graph-rag": {
+     "chunks": [
+      "29:50-30:19",
+      "30:16-30:52",
+      "30:49-31:29",
+      "31:26-32:12"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "After the second mention of “back propagation” (at 29:58), the next item discussed is the **error signal**, which appears right after the back‑propagation segment ends, at **30:01**.",
+     "answer_seconds": 5.59
+    }
+   }
+  },
+  {
+   "id": "Q6",
+   "type": "attribute: category",
+   "question": "Which optimization algorithms are mentioned in the lecture?",
+   "gold_span": [
+    12,
+    17
+   ],
+   "gold_answer": "Gradient descent and stochastic gradient descent (SGD is only named at 00:12-00:17).",
+   "route": "attribute",
+   "route_reason": "attribute: optimization algorithm",
+   "masked": "Which Y are mentioned in the lecture?",
+   "anchor_time": 14.62,
+   "graph_facts": [
+    "'optimization algorithm' matched graph labels: optimization algorithm, optimization method",
+    "Entities matching optimization algorithm: Stochastic Gradient Descent, Gradient Descent",
+    "Stochastic Gradient Descent: first mentioned at 00:14; categories: optimization algorithm",
+    "Gradient Descent: first mentioned at 02:57; categories: algorithm, optimization algorithm, optimization method; properties: downhill, fundamental, simple, tiny, tunnel vision, weight nudging"
+   ],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "11:12-11:44",
+      "02:43-03:18",
+      "33:37-34:00",
+      "24:45-25:16"
+     ],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 4,
+     "answer": "The lecture mentions the following optimization algorithms/approaches:\n\n- **Gradient descent** – described as “feel the slope, take a step, and repeat” (02:43–03:18).  \n- **Online learning** – the “online learning formula loops” that updates weights after each example (33:37–34:00).  \n- **Batch learning** – where all examples are processed, their “blame” summed, and the weights are updated once at the end (33:37–34:00).",
+     "answer_seconds": 5.19
+    },
+    "tarag": {
+     "chunks": [
+      "02:14-02:47",
+      "10:08-10:44",
+      "11:12-11:44",
+      "39:14-39:54"
+     ],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 4,
+     "answer": "The lecture only mentions **gradient descent** as the optimization algorithm (e.g., “the algorithm … drives that error down to zero,” “the gradient told the algorithm how to move,” and “forward pass, back propagation, and gradient descent” – 39:14‑39:54).",
+     "answer_seconds": 6.35
+    },
+    "tarag-oracle": {
+     "chunks": [],
+     "hit": false,
+     "hit_chunks": 0,
+     "n_chunks": 0,
+     "answer": "I could not find this information in the transcript.",
+     "answer_seconds": 5.44
+    },
+    "graph-rag": {
+     "chunks": [
+      "00:00-00:39",
+      "02:43-03:18"
+     ],
+     "hit": true,
+     "hit_chunks": 1,
+     "n_chunks": 2,
+     "answer": "The lecture mentions two optimization algorithms:\n\n- **Stochastic Gradient Descent**  \n- **Gradient Descent**",
+     "answer_seconds": 6.32
+    }
+   }
+  },
+  {
+   "id": "Q7",
+   "type": "content (control)",
+   "question": "Why do we square the differences when measuring the error?",
+   "gold_span": [
+    1347,
+    1382
+   ],
+   "gold_answer": "So positive and negative errors cannot cancel out (every error becomes positive) and big mistakes are punished more (22:27-23:02).",
+   "route": "content",
+   "route_reason": "content question",
+   "masked": "Why do we square the differences when measuring X?",
+   "anchor_time": 1363.5,
+   "graph_facts": [],
+   "systems": {
+    "plain-rag": {
+     "chunks": [
+      "22:43-23:14",
+      "22:15-22:45",
+      "41:11-41:43",
+      "21:48-22:18"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "We square the differences because doing so turns every error into a positive number, so opposite‑signed errors can’t cancel each other out, and it also makes larger mistakes count disproportionately more (e.g., an error of 2 becomes 4, while an error of 19 becomes 361).【22:15–22:45】 and 【22:43–23:14】.",
+     "answer_seconds": 6.02
+    },
+    "tarag": {
+     "chunks": [
+      "22:15-22:45",
+      "22:43-23:14",
+      "23:12-23:48",
+      "41:11-41:43"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "We square the differences because:\n\n1. **It makes every error positive** – squaring turns negative errors into positive values, so errors can’t cancel each other out (e.g., –13 becomes 169).  \n2. **It penalizes large mistakes more heavily** – the penalty grows quadratically, so a small error of 2 gives a loss of 4, while a large error of 19 gives a loss of 361.  \n\nThus squaring provides a single, always‑positive number that emphasizes bigger errors when measuring the network’s performance.",
+     "answer_seconds": 5.93
+    },
+    "tarag-oracle": {
+     "chunks": [
+      "21:48-22:18",
+      "22:15-22:45",
+      "22:43-23:14",
+      "23:12-23:48"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "We square the differences because it gives us a single, always‑positive measure of error and it heavily penalizes large mistakes.  \n\n* Squaring turns every error positive, so a negative 19 and a positive 19 can’t cancel each other out. (22:15–22:45)  \n* It also amplifies big errors: a small error of 2 becomes 4, while a large error of 19 becomes 361, so larger mistakes weigh much more in the total. (22:43–23:14)",
+     "answer_seconds": 5.75
+    },
+    "graph-rag": {
+     "chunks": [
+      "22:43-23:14",
+      "22:15-22:45",
+      "41:11-41:43",
+      "21:48-22:18"
+     ],
+     "hit": true,
+     "hit_chunks": 2,
+     "n_chunks": 4,
+     "answer": "We square the differences because doing so turns every error into a positive number, so opposite‑sign errors can’t cancel each other out, and it also makes larger mistakes count disproportionately more (e.g., an error of 19 becomes 361 while an error of 2 becomes 4). This gives a single, always‑positive measure of how far the network’s predictions are from the true values. 【22:15‑22:45】, 【22:43‑23:14】",
+     "answer_seconds": 6.21
+    }
+   }
+  }
+ ]
+}

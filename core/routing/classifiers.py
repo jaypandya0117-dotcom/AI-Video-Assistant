@@ -42,7 +42,7 @@ class RulesClassifier:
     uses_masking = False
 
     def classify(self, text: str, terms: QuestionTerms) -> tuple[Route, float]:
-        covered = terms.covered()
+        covered = terms.covered(("entity", "concept"))
         words = {squash(t) for i, t in enumerate(terms.tokens) if i not in covered}
         has_entity = bool(terms.of_kind("entity"))
         has_label = bool(terms.of_kind("concept") or terms.of_kind("attribute"))

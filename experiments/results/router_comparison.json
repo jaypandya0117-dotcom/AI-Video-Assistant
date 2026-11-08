@@ -1,0 +1,4972 @@
+{
+ "questions_file": "experiments/router_eval/nn_lecture_questions.json",
+ "graph": "transcripts/graph_d384e84299af_500_50_gemini_first21min.json",
+ "n": 45,
+ "routers": {
+  "rules": {
+   "accuracy": 0.8666666666666667,
+   "recall": {
+    "temporal": 0.9333333333333333,
+    "attribute": 0.8,
+    "content": 0.8666666666666667
+   },
+   "slot_accuracy": 1.0,
+   "slots_scored": 26,
+   "mean_latency_ms": 1.648,
+   "confusion": {
+    "attribute->attribute": 12,
+    "attribute->content": 3,
+    "content->attribute": 1,
+    "content->content": 13,
+    "content->temporal": 1,
+    "temporal->attribute": 1,
+    "temporal->temporal": 14
+   },
+   "rows": [
+    {
+     "question": "What did the lecture cover right after the learning rate was introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What did the lecture cover right after the learning rate was introduced?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "after",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Learning Rate' (mention #1)",
+      "latency_ms": 1.68
+     }
+    },
+    {
+     "question": "What came after gradient descent was tied to partial derivatives?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What came after gradient descent was tied to partial derivatives?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "after",
+       "context": [
+        "Partial Derivative"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Gradient Descent'",
+      "latency_ms": 1.62
+     }
+    },
+    {
+     "question": "What was explained just before the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What was explained just before the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Chain Rule'",
+      "latency_ms": 1.44
+     }
+    },
+    {
+     "question": "When is backpropagation first mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "When is backpropagation first mentioned?",
+      "temporal": {
+       "anchor": "Backpropagation",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Backpropagation' (mention #1)",
+      "latency_ms": 0.91
+     }
+    },
+    {
+     "question": "When does the lecturer bring up the forward pass?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "When does the lecturer bring up the forward pass?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 1.77
+     }
+    },
+    {
+     "question": "What was said the last time gradient descent came up?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What was said the last time gradient descent came up?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "around",
+       "context": [],
+       "ordinal": -1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Gradient Descent' (mention #-1)",
+      "latency_ms": 1.41
+     }
+    },
+    {
+     "question": "What topic follows the local minimum discussion?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What topic follows the local minimum discussion?",
+      "temporal": {
+       "anchor": "Local Minimum",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Local Minimum'",
+      "latency_ms": 1.09
+     }
+    },
+    {
+     "question": "Before talking about weights, what did the lecturer explain?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "Before talking about weights, what did the lecturer explain?",
+      "temporal": {
+       "anchor": "Weight",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Weight'",
+      "latency_ms": 1.25
+     }
+    },
+    {
+     "question": "At which point does the lecture start computing the total squared error?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "At which point does the lecture start computing the total squared error?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "point"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: point",
+      "latency_ms": 1.55
+     }
+    },
+    {
+     "question": "What does the speaker explain after the update rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What does the speaker explain after the update rule?",
+      "temporal": {
+       "anchor": "Update Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Update Rule'",
+      "latency_ms": 1.68
+     }
+    },
+    {
+     "question": "Where in the video are partial derivatives introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "Where in the video are partial derivatives introduced?",
+      "temporal": {
+       "anchor": "Partial Derivative",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Partial Derivative' (mention #1)",
+      "latency_ms": 1.3
+     }
+    },
+    {
+     "question": "What came right before the output neuron was described?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What came right before the output neuron was described?",
+      "temporal": {
+       "anchor": "Output Neuron",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Output Neuron'",
+      "latency_ms": 1.4
+     }
+    },
+    {
+     "question": "What happens after the second mention of the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What happens after the second mention of the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": 2
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Chain Rule' (mention #2)",
+      "latency_ms": 1.74
+     }
+    },
+    {
+     "question": "How many times does the lecture mention the learning rate?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "How many times does the lecture mention the learning rate?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 2.0
+     }
+    },
+    {
+     "question": "What was discussed after ChatGPT and Midjourney were mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "What was discussed after ChatGPT and Midjourney were mentioned?",
+      "temporal": {
+       "anchor": "ChatGPT",
+       "relation": "after",
+       "context": [
+        "Midjourney"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'ChatGPT'",
+      "latency_ms": 2.05
+     }
+    },
+    {
+     "question": "Which AI systems are mentioned as examples?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which AI systems are mentioned as examples?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai system"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai system",
+      "latency_ms": 1.4
+     }
+    },
+    {
+     "question": "Which optimization algorithms come up in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which optimization algorithms come up in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization algorithm"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: optimization algorithm",
+      "latency_ms": 1.49
+     }
+    },
+    {
+     "question": "List the neurons in the network.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "List the neurons in the network.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 1.7
+     }
+    },
+    {
+     "question": "What hyperparameters are discussed?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What hyperparameters are discussed?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.24
+     }
+    },
+    {
+     "question": "Which mathematical tools does the lecturer rely on?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which mathematical tools does the lecturer rely on?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "mathematical tool"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: mathematical tool",
+      "latency_ms": 1.9
+     }
+    },
+    {
+     "question": "What fields of study are referenced?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What fields of study are referenced?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.57
+     }
+    },
+    {
+     "question": "Which error metrics are used to measure the network?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which error metrics are used to measure the network?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "error metric"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: error metric",
+      "latency_ms": 2.13
+     }
+    },
+    {
+     "question": "Which parameters are tunable?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which parameters are tunable?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "parameter"
+       ],
+       "attributes": [
+        "tunable"
+       ]
+      },
+      "reason": "attribute: parameter AND tunable",
+      "latency_ms": 1.39
+     }
+    },
+    {
+     "question": "Name the calculus rules used in the video.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Name the calculus rules used in the video.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "calculus rule"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: calculus rule",
+      "latency_ms": 1.92
+     }
+    },
+    {
+     "question": "What kinds of derivatives are explained?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "What kinds of derivatives are explained?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 1.32
+     }
+    },
+    {
+     "question": "Which functions are described as simple?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which functions are described as simple?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "function"
+       ],
+       "attributes": [
+        "simple"
+       ]
+      },
+      "reason": "attribute: function AND simple",
+      "latency_ms": 1.51
+     }
+    },
+    {
+     "question": "What examples of AI models are given?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "What examples of AI models are given?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai model",
+      "latency_ms": 1.64
+     }
+    },
+    {
+     "question": "Which formulas appear in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which formulas appear in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "formula"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: formula",
+      "latency_ms": 1.67
+     }
+    },
+    {
+     "question": "Are there any rare optimization traps mentioned?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "Are there any rare optimization traps mentioned?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.76
+     }
+    },
+    {
+     "question": "Which language models are mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which language models are mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "language model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: language model",
+      "latency_ms": 1.46
+     }
+    },
+    {
+     "question": "What is gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What is gradient descent?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.54
+     }
+    },
+    {
+     "question": "Why do we square the differences when measuring the error?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "Why do we square the differences when measuring the error?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 2.02
+     }
+    },
+    {
+     "question": "How does the chain rule relate to the blame game?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "How does the chain rule relate to the blame game?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.9
+     }
+    },
+    {
+     "question": "What is a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What is a partial derivative?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.26
+     }
+    },
+    {
+     "question": "Explain the role of the learning rate.",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "Explain the role of the learning rate.",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.6
+     }
+    },
+    {
+     "question": "Why can a local minimum be a problem?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "Why can a local minimum be a problem?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.64
+     }
+    },
+    {
+     "question": "What does a single neuron compute?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What does a single neuron compute?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.59
+     }
+    },
+    {
+     "question": "How is the total squared error calculated?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "How is the total squared error calculated?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.56
+     }
+    },
+    {
+     "question": "What is the main idea of this lecture?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What is the main idea of this lecture?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.92
+     }
+    },
+    {
+     "question": "Which is better, a large or a small learning rate?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "attribute",
+      "text_classified": "Which is better, a large or a small learning rate?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "better large learning rate"
+       ],
+       "attributes": [
+        "small"
+       ]
+      },
+      "reason": "attribute: better large learning rate AND small",
+      "latency_ms": 2.18
+     }
+    },
+    {
+     "question": "When should the learning rate be kept small?",
+     "expected": "content",
+     "got": "temporal",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "temporal",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "temporal",
+      "text_classified": "When should the learning rate be kept small?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 1.99
+     }
+    },
+    {
+     "question": "What analogy is used to explain gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What analogy is used to explain gradient descent?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.96
+     }
+    },
+    {
+     "question": "What is the difference between a derivative and a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What is the difference between a derivative and a partial derivative?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 2.39
+     }
+    },
+    {
+     "question": "What does the forward pass do?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "What does the forward pass do?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 1.36
+     }
+    },
+    {
+     "question": "Why does the lecturer call the chain rule a masterstroke?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 1.0,
+      "classifier": "rules",
+      "predicted": "content",
+      "text_classified": "Why does the lecturer call the chain rule a masterstroke?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 2.26
+     }
+    }
+   ]
+  },
+  "nearest-example": {
+   "accuracy": 0.9333333333333333,
+   "recall": {
+    "temporal": 1.0,
+    "attribute": 0.9333333333333333,
+    "content": 0.8666666666666667
+   },
+   "slot_accuracy": 1.0,
+   "slots_scored": 29,
+   "mean_latency_ms": 13.175777777777776,
+   "confusion": {
+    "attribute->attribute": 14,
+    "attribute->content": 1,
+    "content->content": 13,
+    "content->temporal": 2,
+    "temporal->temporal": 15
+   },
+   "rows": [
+    {
+     "question": "What did the lecture cover right after the learning rate was introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.728,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What did the lecture cover right after X was introduced?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "after",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Learning Rate' (mention #1)",
+      "latency_ms": 17.04
+     }
+    },
+    {
+     "question": "What came after gradient descent was tied to partial derivatives?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.73,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What came after X was tied to X?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "after",
+       "context": [
+        "Partial Derivative"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Gradient Descent'",
+      "latency_ms": 16.8
+     }
+    },
+    {
+     "question": "What was explained just before the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.869,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What was explained just before X?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Chain Rule'",
+      "latency_ms": 18.25
+     }
+    },
+    {
+     "question": "When is backpropagation first mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.92,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "When is X first mentioned?",
+      "temporal": {
+       "anchor": "Backpropagation",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Backpropagation' (mention #1)",
+      "latency_ms": 16.35
+     }
+    },
+    {
+     "question": "When does the lecturer bring up the forward pass?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.764,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "When does the lecturer bring up X?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 15.28
+     }
+    },
+    {
+     "question": "What was said the last time gradient descent came up?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.825,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What was said the last time X came up?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "around",
+       "context": [],
+       "ordinal": -1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Gradient Descent' (mention #-1)",
+      "latency_ms": 15.59
+     }
+    },
+    {
+     "question": "What topic follows the local minimum discussion?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.76,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What topic follows X discussion?",
+      "temporal": {
+       "anchor": "Local Minimum",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Local Minimum'",
+      "latency_ms": 17.65
+     }
+    },
+    {
+     "question": "Before talking about weights, what did the lecturer explain?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.835,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "Before talking about X, what did the lecturer explain?",
+      "temporal": {
+       "anchor": "Weight",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Weight'",
+      "latency_ms": 15.81
+     }
+    },
+    {
+     "question": "At which point does the lecture start computing the total squared error?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.616,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "At which Y does the lecture start computing X?",
+      "temporal": {
+       "anchor": "Total Squared Error",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Total Squared Error'",
+      "latency_ms": 16.27
+     }
+    },
+    {
+     "question": "What does the speaker explain after the update rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.782,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What does the speaker explain after X?",
+      "temporal": {
+       "anchor": "Update Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Update Rule'",
+      "latency_ms": 15.09
+     }
+    },
+    {
+     "question": "Where in the video are partial derivatives introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.78,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "Where in the video are X introduced?",
+      "temporal": {
+       "anchor": "Partial Derivative",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Partial Derivative' (mention #1)",
+      "latency_ms": 15.49
+     }
+    },
+    {
+     "question": "What came right before the output neuron was described?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.824,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What came right before X was described?",
+      "temporal": {
+       "anchor": "Output Neuron",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Output Neuron'",
+      "latency_ms": 14.86
+     }
+    },
+    {
+     "question": "What happens after the second mention of the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.784,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What happens after the second mention of X?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": 2
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Chain Rule' (mention #2)",
+      "latency_ms": 15.11
+     }
+    },
+    {
+     "question": "How many times does the lecture mention the learning rate?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.745,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "How many times does the lecture mention X?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 13.85
+     }
+    },
+    {
+     "question": "What was discussed after ChatGPT and Midjourney were mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.894,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "What was discussed after X and X were mentioned?",
+      "temporal": {
+       "anchor": "ChatGPT",
+       "relation": "after",
+       "context": [
+        "Midjourney"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'ChatGPT'",
+      "latency_ms": 14.6
+     }
+    },
+    {
+     "question": "Which AI systems are mentioned as examples?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.831,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y are mentioned as examples?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai system"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai system",
+      "latency_ms": 14.19
+     }
+    },
+    {
+     "question": "Which optimization algorithms come up in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.785,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y come up in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization algorithm"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: optimization algorithm",
+      "latency_ms": 14.9
+     }
+    },
+    {
+     "question": "List the neurons in the network.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.564,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "List Y in X.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 14.09
+     }
+    },
+    {
+     "question": "What hyperparameters are discussed?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.768,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "What Y are discussed?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "hyperparameter"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: hyperparameter",
+      "latency_ms": 12.77
+     }
+    },
+    {
+     "question": "Which mathematical tools does the lecturer rely on?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.585,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y does the lecturer rely on?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "mathematical tool"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: mathematical tool",
+      "latency_ms": 14.96
+     }
+    },
+    {
+     "question": "What fields of study are referenced?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.53,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "What Y of study are referenced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "field"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: field",
+      "latency_ms": 11.12
+     }
+    },
+    {
+     "question": "Which error metrics are used to measure the network?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.572,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "Which Y are used to measure X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.28
+     }
+    },
+    {
+     "question": "Which parameters are tunable?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.493,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y are tunable?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "parameter"
+       ],
+       "attributes": [
+        "tunable"
+       ]
+      },
+      "reason": "attribute: parameter AND tunable",
+      "latency_ms": 10.1
+     }
+    },
+    {
+     "question": "Name the calculus rules used in the video.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.54,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Name Y used in the video.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "calculus rule"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: calculus rule",
+      "latency_ms": 10.64
+     }
+    },
+    {
+     "question": "What kinds of derivatives are explained?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.786,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "What kinds of Y are explained?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 10.54
+     }
+    },
+    {
+     "question": "Which functions are described as simple?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.635,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y are described as simple?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "function"
+       ],
+       "attributes": [
+        "simple"
+       ]
+      },
+      "reason": "attribute: function AND simple",
+      "latency_ms": 11.86
+     }
+    },
+    {
+     "question": "What examples of AI models are given?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.812,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "What examples of Y are given?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai model",
+      "latency_ms": 11.04
+     }
+    },
+    {
+     "question": "Which formulas appear in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.81,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y appear in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "formula"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: formula",
+      "latency_ms": 10.74
+     }
+    },
+    {
+     "question": "Are there any rare optimization traps mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.563,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Are there any rare Y mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization trap"
+       ],
+       "attributes": [
+        "rare"
+       ]
+      },
+      "reason": "attribute: optimization trap AND rare",
+      "latency_ms": 11.78
+     }
+    },
+    {
+     "question": "Which language models are mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.837,
+      "classifier": "nearest-example",
+      "predicted": "attribute",
+      "text_classified": "Which Y are mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "language model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: language model",
+      "latency_ms": 10.5
+     }
+    },
+    {
+     "question": "What is gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.866,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What is X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.24
+     }
+    },
+    {
+     "question": "Why do we square the differences when measuring the error?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.285,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "Why do we square the differences when measuring the error?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.78
+     }
+    },
+    {
+     "question": "How does the chain rule relate to the blame game?",
+     "expected": "content",
+     "got": "temporal",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.521,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "How does X relate to the blame game?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Chain Rule'",
+      "latency_ms": 11.9
+     }
+    },
+    {
+     "question": "What is a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.866,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What is X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.25
+     }
+    },
+    {
+     "question": "Explain the role of the learning rate.",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.785,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "Explain the role of X.",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.19
+     }
+    },
+    {
+     "question": "Why can a local minimum be a problem?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.695,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "Why can X be a problem?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.92
+     }
+    },
+    {
+     "question": "What does a single neuron compute?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.69,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What does a single X compute?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.19
+     }
+    },
+    {
+     "question": "How is the total squared error calculated?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.866,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "How is X calculated?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.96
+     }
+    },
+    {
+     "question": "What is the main idea of this lecture?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.553,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What is the main idea of this lecture?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.37
+     }
+    },
+    {
+     "question": "Which is better, a large or a small learning rate?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.592,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "Which is better, a large or a small X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.9
+     }
+    },
+    {
+     "question": "When should the learning rate be kept small?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.617,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "When should X be kept small?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.83
+     }
+    },
+    {
+     "question": "What analogy is used to explain gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.81,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What analogy is used to explain X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.36
+     }
+    },
+    {
+     "question": "What is the difference between a derivative and a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.871,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What is the difference between X and X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.04
+     }
+    },
+    {
+     "question": "What does the forward pass do?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.841,
+      "classifier": "nearest-example",
+      "predicted": "content",
+      "text_classified": "What does X do?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.34
+     }
+    },
+    {
+     "question": "Why does the lecturer call the chain rule a masterstroke?",
+     "expected": "content",
+     "got": "temporal",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.483,
+      "classifier": "nearest-example",
+      "predicted": "temporal",
+      "text_classified": "Why does the lecturer call X a masterstroke?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Chain Rule'",
+      "latency_ms": 13.09
+     }
+    }
+   ]
+  },
+  "nearest-example (unmasked)": {
+   "accuracy": 0.6666666666666666,
+   "recall": {
+    "temporal": 0.6666666666666666,
+    "attribute": 0.9333333333333333,
+    "content": 0.4
+   },
+   "slot_accuracy": 1.0,
+   "slots_scored": 24,
+   "mean_latency_ms": 11.821777777777779,
+   "confusion": {
+    "attribute->attribute": 14,
+    "attribute->content": 1,
+    "content->attribute": 7,
+    "content->content": 6,
+    "content->temporal": 2,
+    "temporal->attribute": 4,
+    "temporal->content": 1,
+    "temporal->temporal": 10
+   },
+   "rows": [
+    {
+     "question": "What did the lecture cover right after the learning rate was introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.496,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What did the lecture cover right after the learning rate was introduced?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "after",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Learning Rate' (mention #1)",
+      "latency_ms": 14.07
+     }
+    },
+    {
+     "question": "What came after gradient descent was tied to partial derivatives?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.367,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What came after gradient descent was tied to partial derivatives?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 12.24
+     }
+    },
+    {
+     "question": "What was explained just before the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.369,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was explained just before the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Chain Rule'",
+      "latency_ms": 10.65
+     }
+    },
+    {
+     "question": "When is backpropagation first mentioned?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.368,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "When is backpropagation first mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "When backpropagation first"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: When backpropagation first",
+      "latency_ms": 11.72
+     }
+    },
+    {
+     "question": "When does the lecturer bring up the forward pass?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.472,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "When does the lecturer bring up the forward pass?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 11.82
+     }
+    },
+    {
+     "question": "What was said the last time gradient descent came up?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.366,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was said the last time gradient descent came up?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "around",
+       "context": [],
+       "ordinal": -1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Gradient Descent' (mention #-1)",
+      "latency_ms": 10.67
+     }
+    },
+    {
+     "question": "What topic follows the local minimum discussion?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.438,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What topic follows the local minimum discussion?",
+      "temporal": {
+       "anchor": "Local Minimum",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Local Minimum'",
+      "latency_ms": 11.28
+     }
+    },
+    {
+     "question": "Before talking about weights, what did the lecturer explain?",
+     "expected": "temporal",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.373,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "Before talking about weights, what did the lecturer explain?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.38
+     }
+    },
+    {
+     "question": "At which point does the lecture start computing the total squared error?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.438,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "At which point does the lecture start computing the total squared error?",
+      "temporal": {
+       "anchor": "Total Squared Error",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Total Squared Error'",
+      "latency_ms": 13.59
+     }
+    },
+    {
+     "question": "What does the speaker explain after the update rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.334,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What does the speaker explain after the update rule?",
+      "temporal": {
+       "anchor": "Update Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Update Rule'",
+      "latency_ms": 11.1
+     }
+    },
+    {
+     "question": "Where in the video are partial derivatives introduced?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.4,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Where in the video are partial derivatives introduced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 10.08
+     }
+    },
+    {
+     "question": "What came right before the output neuron was described?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.347,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What came right before the output neuron was described?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 11.23
+     }
+    },
+    {
+     "question": "What happens after the second mention of the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.353,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What happens after the second mention of the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": 2
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Chain Rule' (mention #2)",
+      "latency_ms": 11.43
+     }
+    },
+    {
+     "question": "How many times does the lecture mention the learning rate?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.465,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "How many times does the lecture mention the learning rate?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 12.83
+     }
+    },
+    {
+     "question": "What was discussed after ChatGPT and Midjourney were mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.375,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was discussed after ChatGPT and Midjourney were mentioned?",
+      "temporal": {
+       "anchor": "ChatGPT",
+       "relation": "after",
+       "context": [
+        "Midjourney"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'ChatGPT'",
+      "latency_ms": 13.73
+     }
+    },
+    {
+     "question": "Which AI systems are mentioned as examples?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.391,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which AI systems are mentioned as examples?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai system"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai system",
+      "latency_ms": 11.67
+     }
+    },
+    {
+     "question": "Which optimization algorithms come up in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.537,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which optimization algorithms come up in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization algorithm"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: optimization algorithm",
+      "latency_ms": 11.9
+     }
+    },
+    {
+     "question": "List the neurons in the network.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.445,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "List the neurons in the network.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 11.42
+     }
+    },
+    {
+     "question": "What hyperparameters are discussed?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.365,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What hyperparameters are discussed?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "hyperparameter"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: hyperparameter",
+      "latency_ms": 12.37
+     }
+    },
+    {
+     "question": "Which mathematical tools does the lecturer rely on?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.403,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which mathematical tools does the lecturer rely on?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "mathematical tool"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: mathematical tool",
+      "latency_ms": 12.18
+     }
+    },
+    {
+     "question": "What fields of study are referenced?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.323,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What fields of study are referenced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "field"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: field",
+      "latency_ms": 10.37
+     }
+    },
+    {
+     "question": "Which error metrics are used to measure the network?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.365,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which error metrics are used to measure the network?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "error metric"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: error metric",
+      "latency_ms": 11.87
+     }
+    },
+    {
+     "question": "Which parameters are tunable?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.337,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which parameters are tunable?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "parameter"
+       ],
+       "attributes": [
+        "tunable"
+       ]
+      },
+      "reason": "attribute: parameter AND tunable",
+      "latency_ms": 11.46
+     }
+    },
+    {
+     "question": "Name the calculus rules used in the video.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.398,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Name the calculus rules used in the video.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "calculus rule"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: calculus rule",
+      "latency_ms": 12.18
+     }
+    },
+    {
+     "question": "What kinds of derivatives are explained?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.455,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What kinds of derivatives are explained?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 12.46
+     }
+    },
+    {
+     "question": "Which functions are described as simple?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.521,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which functions are described as simple?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "function"
+       ],
+       "attributes": [
+        "simple"
+       ]
+      },
+      "reason": "attribute: function AND simple",
+      "latency_ms": 10.34
+     }
+    },
+    {
+     "question": "What examples of AI models are given?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.413,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What examples of AI models are given?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai model",
+      "latency_ms": 11.62
+     }
+    },
+    {
+     "question": "Which formulas appear in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.509,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which formulas appear in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "formula"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: formula",
+      "latency_ms": 11.82
+     }
+    },
+    {
+     "question": "Are there any rare optimization traps mentioned?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.337,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "Are there any rare optimization traps mentioned?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "looks temporal, but names no entity from this video",
+      "latency_ms": 11.22
+     }
+    },
+    {
+     "question": "Which language models are mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.381,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which language models are mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "language model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: language model",
+      "latency_ms": 12.13
+     }
+    },
+    {
+     "question": "What is gradient descent?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.398,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What is gradient descent?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "gradient descent"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: gradient descent",
+      "latency_ms": 10.01
+     }
+    },
+    {
+     "question": "Why do we square the differences when measuring the error?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.263,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Why do we square the differences when measuring the error?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "Why we square differences when measuring error"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: Why we square differences when measuring error",
+      "latency_ms": 11.69
+     }
+    },
+    {
+     "question": "How does the chain rule relate to the blame game?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.287,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "How does the chain rule relate to the blame game?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.87
+     }
+    },
+    {
+     "question": "What is a partial derivative?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.27,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What is a partial derivative?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 11.24
+     }
+    },
+    {
+     "question": "Explain the role of the learning rate.",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.385,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "Explain the role of the learning rate.",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.86
+     }
+    },
+    {
+     "question": "Why can a local minimum be a problem?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.251,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "Why can a local minimum be a problem?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.68
+     }
+    },
+    {
+     "question": "What does a single neuron compute?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.376,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What does a single neuron compute?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 11.81
+     }
+    },
+    {
+     "question": "How is the total squared error calculated?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.33,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "How is the total squared error calculated?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "total squared error calculated"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: total squared error calculated",
+      "latency_ms": 9.88
+     }
+    },
+    {
+     "question": "What is the main idea of this lecture?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.554,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "What is the main idea of this lecture?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.59
+     }
+    },
+    {
+     "question": "Which is better, a large or a small learning rate?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.299,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "Which is better, a large or a small learning rate?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.85
+     }
+    },
+    {
+     "question": "When should the learning rate be kept small?",
+     "expected": "content",
+     "got": "temporal",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.342,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "When should the learning rate be kept small?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 12.25
+     }
+    },
+    {
+     "question": "What analogy is used to explain gradient descent?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.39,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What analogy is used to explain gradient descent?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "analogy explain gradient descent"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: analogy explain gradient descent",
+      "latency_ms": 10.73
+     }
+    },
+    {
+     "question": "What is the difference between a derivative and a partial derivative?",
+     "expected": "content",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.276,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What is the difference between a derivative and a partial derivative?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 13.11
+     }
+    },
+    {
+     "question": "What does the forward pass do?",
+     "expected": "content",
+     "got": "temporal",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.298,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What does the forward pass do?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 12.0
+     }
+    },
+    {
+     "question": "Why does the lecturer call the chain rule a masterstroke?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.336,
+      "classifier": "nearest-example (unmasked)",
+      "predicted": "content",
+      "text_classified": "Why does the lecturer call the chain rule a masterstroke?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.58
+     }
+    }
+   ]
+  },
+  "logistic-regression": {
+   "accuracy": 0.9555555555555556,
+   "recall": {
+    "temporal": 0.9333333333333333,
+    "attribute": 0.9333333333333333,
+    "content": 1.0
+   },
+   "slot_accuracy": 1.0,
+   "slots_scored": 28,
+   "mean_latency_ms": 16.797333333333334,
+   "confusion": {
+    "attribute->attribute": 14,
+    "attribute->content": 1,
+    "content->content": 15,
+    "temporal->content": 1,
+    "temporal->temporal": 14
+   },
+   "rows": [
+    {
+     "question": "What did the lecture cover right after the learning rate was introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.868,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What did the lecture cover right after X was introduced?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "after",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Learning Rate' (mention #1)",
+      "latency_ms": 13.08
+     }
+    },
+    {
+     "question": "What came after gradient descent was tied to partial derivatives?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.752,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What came after X was tied to X?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "after",
+       "context": [
+        "Partial Derivative"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Gradient Descent'",
+      "latency_ms": 12.72
+     }
+    },
+    {
+     "question": "What was explained just before the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.879,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What was explained just before X?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Chain Rule'",
+      "latency_ms": 12.83
+     }
+    },
+    {
+     "question": "When is backpropagation first mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.927,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "When is X first mentioned?",
+      "temporal": {
+       "anchor": "Backpropagation",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Backpropagation' (mention #1)",
+      "latency_ms": 12.23
+     }
+    },
+    {
+     "question": "When does the lecturer bring up the forward pass?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.707,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "When does the lecturer bring up X?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 11.64
+     }
+    },
+    {
+     "question": "What was said the last time gradient descent came up?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.95,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What was said the last time X came up?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "around",
+       "context": [],
+       "ordinal": -1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Gradient Descent' (mention #-1)",
+      "latency_ms": 13.32
+     }
+    },
+    {
+     "question": "What topic follows the local minimum discussion?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.752,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What topic follows X discussion?",
+      "temporal": {
+       "anchor": "Local Minimum",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Local Minimum'",
+      "latency_ms": 11.33
+     }
+    },
+    {
+     "question": "Before talking about weights, what did the lecturer explain?",
+     "expected": "temporal",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.498,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Before talking about X, what did the lecturer explain?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.41
+     }
+    },
+    {
+     "question": "At which point does the lecture start computing the total squared error?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.554,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "At which Y does the lecture start computing X?",
+      "temporal": {
+       "anchor": "Total Squared Error",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Total Squared Error'",
+      "latency_ms": 13.3
+     }
+    },
+    {
+     "question": "What does the speaker explain after the update rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.628,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What does the speaker explain after X?",
+      "temporal": {
+       "anchor": "Update Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Update Rule'",
+      "latency_ms": 11.14
+     }
+    },
+    {
+     "question": "Where in the video are partial derivatives introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.863,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "Where in the video are X introduced?",
+      "temporal": {
+       "anchor": "Partial Derivative",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Partial Derivative' (mention #1)",
+      "latency_ms": 10.5
+     }
+    },
+    {
+     "question": "What came right before the output neuron was described?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.862,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What came right before X was described?",
+      "temporal": {
+       "anchor": "Output Neuron",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Output Neuron'",
+      "latency_ms": 11.04
+     }
+    },
+    {
+     "question": "What happens after the second mention of the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.842,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What happens after the second mention of X?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": 2
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Chain Rule' (mention #2)",
+      "latency_ms": 10.67
+     }
+    },
+    {
+     "question": "How many times does the lecture mention the learning rate?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.688,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "How many times does the lecture mention X?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 12.93
+     }
+    },
+    {
+     "question": "What was discussed after ChatGPT and Midjourney were mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.938,
+      "classifier": "logistic-regression",
+      "predicted": "temporal",
+      "text_classified": "What was discussed after X and X were mentioned?",
+      "temporal": {
+       "anchor": "ChatGPT",
+       "relation": "after",
+       "context": [
+        "Midjourney"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'ChatGPT'",
+      "latency_ms": 11.88
+     }
+    },
+    {
+     "question": "Which AI systems are mentioned as examples?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.957,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y are mentioned as examples?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai system"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai system",
+      "latency_ms": 10.81
+     }
+    },
+    {
+     "question": "Which optimization algorithms come up in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.861,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y come up in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization algorithm"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: optimization algorithm",
+      "latency_ms": 10.06
+     }
+    },
+    {
+     "question": "List the neurons in the network.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.617,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "List Y in X.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 10.05
+     }
+    },
+    {
+     "question": "What hyperparameters are discussed?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.851,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "What Y are discussed?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "hyperparameter"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: hyperparameter",
+      "latency_ms": 11.42
+     }
+    },
+    {
+     "question": "Which mathematical tools does the lecturer rely on?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.682,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y does the lecturer rely on?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "mathematical tool"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: mathematical tool",
+      "latency_ms": 10.43
+     }
+    },
+    {
+     "question": "What fields of study are referenced?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.808,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "What Y of study are referenced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "field"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: field",
+      "latency_ms": 10.45
+     }
+    },
+    {
+     "question": "Which error metrics are used to measure the network?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.533,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Which Y are used to measure X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.69
+     }
+    },
+    {
+     "question": "Which parameters are tunable?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.883,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y are tunable?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "parameter"
+       ],
+       "attributes": [
+        "tunable"
+       ]
+      },
+      "reason": "attribute: parameter AND tunable",
+      "latency_ms": 11.83
+     }
+    },
+    {
+     "question": "Name the calculus rules used in the video.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.858,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Name Y used in the video.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "calculus rule"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: calculus rule",
+      "latency_ms": 12.67
+     }
+    },
+    {
+     "question": "What kinds of derivatives are explained?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.881,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "What kinds of Y are explained?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 242.5
+     }
+    },
+    {
+     "question": "Which functions are described as simple?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.853,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y are described as simple?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "function"
+       ],
+       "attributes": [
+        "simple"
+       ]
+      },
+      "reason": "attribute: function AND simple",
+      "latency_ms": 11.79
+     }
+    },
+    {
+     "question": "What examples of AI models are given?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.902,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "What examples of Y are given?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai model",
+      "latency_ms": 10.83
+     }
+    },
+    {
+     "question": "Which formulas appear in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.899,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y appear in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "formula"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: formula",
+      "latency_ms": 11.22
+     }
+    },
+    {
+     "question": "Are there any rare optimization traps mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.913,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Are there any rare Y mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization trap"
+       ],
+       "attributes": [
+        "rare"
+       ]
+      },
+      "reason": "attribute: optimization trap AND rare",
+      "latency_ms": 12.11
+     }
+    },
+    {
+     "question": "Which language models are mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.954,
+      "classifier": "logistic-regression",
+      "predicted": "attribute",
+      "text_classified": "Which Y are mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "language model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: language model",
+      "latency_ms": 11.41
+     }
+    },
+    {
+     "question": "What is gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.768,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What is X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.79
+     }
+    },
+    {
+     "question": "Why do we square the differences when measuring the error?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.775,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Why do we square the differences when measuring the error?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.39
+     }
+    },
+    {
+     "question": "How does the chain rule relate to the blame game?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.487,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "How does X relate to the blame game?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.07
+     }
+    },
+    {
+     "question": "What is a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.768,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What is X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 9.55
+     }
+    },
+    {
+     "question": "Explain the role of the learning rate.",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.848,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Explain the role of X.",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.01
+     }
+    },
+    {
+     "question": "Why can a local minimum be a problem?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.929,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Why can X be a problem?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.78
+     }
+    },
+    {
+     "question": "What does a single neuron compute?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.845,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What does a single X compute?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.83
+     }
+    },
+    {
+     "question": "How is the total squared error calculated?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.897,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "How is X calculated?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.32
+     }
+    },
+    {
+     "question": "What is the main idea of this lecture?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.492,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What is the main idea of this lecture?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.64
+     }
+    },
+    {
+     "question": "Which is better, a large or a small learning rate?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.809,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Which is better, a large or a small X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 14.1
+     }
+    },
+    {
+     "question": "When should the learning rate be kept small?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.641,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "When should X be kept small?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.0
+     }
+    },
+    {
+     "question": "What analogy is used to explain gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.858,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What analogy is used to explain X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.46
+     }
+    },
+    {
+     "question": "What is the difference between a derivative and a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.88,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What is the difference between X and X?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.27
+     }
+    },
+    {
+     "question": "What does the forward pass do?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.743,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "What does X do?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.92
+     }
+    },
+    {
+     "question": "Why does the lecturer call the chain rule a masterstroke?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.657,
+      "classifier": "logistic-regression",
+      "predicted": "content",
+      "text_classified": "Why does the lecturer call X a masterstroke?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.46
+     }
+    }
+   ]
+  },
+  "logistic-regression (unmasked)": {
+   "accuracy": 0.9111111111111111,
+   "recall": {
+    "temporal": 0.8,
+    "attribute": 0.9333333333333333,
+    "content": 1.0
+   },
+   "slot_accuracy": 1.0,
+   "slots_scored": 26,
+   "mean_latency_ms": 12.038666666666668,
+   "confusion": {
+    "attribute->attribute": 14,
+    "attribute->content": 1,
+    "content->content": 15,
+    "temporal->attribute": 2,
+    "temporal->content": 1,
+    "temporal->temporal": 12
+   },
+   "rows": [
+    {
+     "question": "What did the lecture cover right after the learning rate was introduced?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.865,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What did the lecture cover right after the learning rate was introduced?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "after",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Learning Rate' (mention #1)",
+      "latency_ms": 13.76
+     }
+    },
+    {
+     "question": "What came after gradient descent was tied to partial derivatives?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.559,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What came after gradient descent was tied to partial derivatives?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 13.24
+     }
+    },
+    {
+     "question": "What was explained just before the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.75,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was explained just before the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Chain Rule'",
+      "latency_ms": 13.46
+     }
+    },
+    {
+     "question": "When is backpropagation first mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.65,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "When is backpropagation first mentioned?",
+      "temporal": {
+       "anchor": "Backpropagation",
+       "relation": "around",
+       "context": [],
+       "ordinal": 1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Backpropagation' (mention #1)",
+      "latency_ms": 11.7
+     }
+    },
+    {
+     "question": "When does the lecturer bring up the forward pass?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.6,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "When does the lecturer bring up the forward pass?",
+      "temporal": {
+       "anchor": "forward pass",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'forward pass'",
+      "latency_ms": 10.63
+     }
+    },
+    {
+     "question": "What was said the last time gradient descent came up?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.803,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was said the last time gradient descent came up?",
+      "temporal": {
+       "anchor": "Gradient Descent",
+       "relation": "around",
+       "context": [],
+       "ordinal": -1
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Gradient Descent' (mention #-1)",
+      "latency_ms": 11.64
+     }
+    },
+    {
+     "question": "What topic follows the local minimum discussion?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.664,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What topic follows the local minimum discussion?",
+      "temporal": {
+       "anchor": "Local Minimum",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Local Minimum'",
+      "latency_ms": 10.85
+     }
+    },
+    {
+     "question": "Before talking about weights, what did the lecturer explain?",
+     "expected": "temporal",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.66,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Before talking about weights, what did the lecturer explain?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.84
+     }
+    },
+    {
+     "question": "At which point does the lecture start computing the total squared error?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.585,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "At which point does the lecture start computing the total squared error?",
+      "temporal": {
+       "anchor": "Total Squared Error",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Total Squared Error'",
+      "latency_ms": 13.43
+     }
+    },
+    {
+     "question": "What does the speaker explain after the update rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.636,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What does the speaker explain after the update rule?",
+      "temporal": {
+       "anchor": "Update Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Update Rule'",
+      "latency_ms": 13.03
+     }
+    },
+    {
+     "question": "Where in the video are partial derivatives introduced?",
+     "expected": "temporal",
+     "got": "attribute",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.593,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Where in the video are partial derivatives introduced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 12.65
+     }
+    },
+    {
+     "question": "What came right before the output neuron was described?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.638,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What came right before the output neuron was described?",
+      "temporal": {
+       "anchor": "Output Neuron",
+       "relation": "before",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: before 'Output Neuron'",
+      "latency_ms": 13.82
+     }
+    },
+    {
+     "question": "What happens after the second mention of the chain rule?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.666,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What happens after the second mention of the chain rule?",
+      "temporal": {
+       "anchor": "Chain Rule",
+       "relation": "after",
+       "context": [],
+       "ordinal": 2
+      },
+      "attribute": null,
+      "reason": "temporal: after 'Chain Rule' (mention #2)",
+      "latency_ms": 13.48
+     }
+    },
+    {
+     "question": "How many times does the lecture mention the learning rate?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.565,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "How many times does the lecture mention the learning rate?",
+      "temporal": {
+       "anchor": "Learning Rate",
+       "relation": "around",
+       "context": [],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: around 'Learning Rate'",
+      "latency_ms": 13.87
+     }
+    },
+    {
+     "question": "What was discussed after ChatGPT and Midjourney were mentioned?",
+     "expected": "temporal",
+     "got": "temporal",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "temporal",
+      "confidence": 0.868,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "temporal",
+      "text_classified": "What was discussed after ChatGPT and Midjourney were mentioned?",
+      "temporal": {
+       "anchor": "ChatGPT",
+       "relation": "after",
+       "context": [
+        "Midjourney"
+       ],
+       "ordinal": null
+      },
+      "attribute": null,
+      "reason": "temporal: after 'ChatGPT'",
+      "latency_ms": 13.61
+     }
+    },
+    {
+     "question": "Which AI systems are mentioned as examples?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.879,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which AI systems are mentioned as examples?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai system"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai system",
+      "latency_ms": 11.98
+     }
+    },
+    {
+     "question": "Which optimization algorithms come up in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.91,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which optimization algorithms come up in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization algorithm"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: optimization algorithm",
+      "latency_ms": 11.04
+     }
+    },
+    {
+     "question": "List the neurons in the network.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.791,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "List the neurons in the network.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "neuron"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: neuron",
+      "latency_ms": 10.77
+     }
+    },
+    {
+     "question": "What hyperparameters are discussed?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.762,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What hyperparameters are discussed?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "hyperparameter"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: hyperparameter",
+      "latency_ms": 10.45
+     }
+    },
+    {
+     "question": "Which mathematical tools does the lecturer rely on?",
+     "expected": "attribute",
+     "got": "content",
+     "correct": false,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.521,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Which mathematical tools does the lecturer rely on?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.28
+     }
+    },
+    {
+     "question": "What fields of study are referenced?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.507,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What fields of study are referenced?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "field"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: field",
+      "latency_ms": 12.11
+     }
+    },
+    {
+     "question": "Which error metrics are used to measure the network?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.773,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which error metrics are used to measure the network?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "error metric"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: error metric",
+      "latency_ms": 13.57
+     }
+    },
+    {
+     "question": "Which parameters are tunable?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.843,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which parameters are tunable?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "parameter"
+       ],
+       "attributes": [
+        "tunable"
+       ]
+      },
+      "reason": "attribute: parameter AND tunable",
+      "latency_ms": 12.03
+     }
+    },
+    {
+     "question": "Name the calculus rules used in the video.",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.38,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Name the calculus rules used in the video.",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "calculus rule"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: calculus rule",
+      "latency_ms": 13.03
+     }
+    },
+    {
+     "question": "What kinds of derivatives are explained?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.639,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What kinds of derivatives are explained?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "derivative"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: derivative",
+      "latency_ms": 12.27
+     }
+    },
+    {
+     "question": "Which functions are described as simple?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.748,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which functions are described as simple?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "function"
+       ],
+       "attributes": [
+        "simple"
+       ]
+      },
+      "reason": "attribute: function AND simple",
+      "latency_ms": 11.94
+     }
+    },
+    {
+     "question": "What examples of AI models are given?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.859,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "What examples of AI models are given?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "ai model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: ai model",
+      "latency_ms": 11.29
+     }
+    },
+    {
+     "question": "Which formulas appear in the lecture?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.659,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which formulas appear in the lecture?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "formula"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: formula",
+      "latency_ms": 12.39
+     }
+    },
+    {
+     "question": "Are there any rare optimization traps mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.774,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Are there any rare optimization traps mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "optimization trap"
+       ],
+       "attributes": [
+        "rare"
+       ]
+      },
+      "reason": "attribute: optimization trap AND rare",
+      "latency_ms": 12.39
+     }
+    },
+    {
+     "question": "Which language models are mentioned?",
+     "expected": "attribute",
+     "got": "attribute",
+     "correct": true,
+     "slots_correct": true,
+     "decision": {
+      "route": "attribute",
+      "confidence": 0.849,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "attribute",
+      "text_classified": "Which language models are mentioned?",
+      "temporal": null,
+      "attribute": {
+       "concepts": [
+        "language model"
+       ],
+       "attributes": []
+      },
+      "reason": "attribute: language model",
+      "latency_ms": 12.77
+     }
+    },
+    {
+     "question": "What is gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.587,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What is gradient descent?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.89
+     }
+    },
+    {
+     "question": "Why do we square the differences when measuring the error?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.889,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Why do we square the differences when measuring the error?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.01
+     }
+    },
+    {
+     "question": "How does the chain rule relate to the blame game?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.667,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "How does the chain rule relate to the blame game?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.23
+     }
+    },
+    {
+     "question": "What is a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.548,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What is a partial derivative?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.79
+     }
+    },
+    {
+     "question": "Explain the role of the learning rate.",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.911,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Explain the role of the learning rate.",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.84
+     }
+    },
+    {
+     "question": "Why can a local minimum be a problem?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.798,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Why can a local minimum be a problem?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.32
+     }
+    },
+    {
+     "question": "What does a single neuron compute?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.537,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What does a single neuron compute?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.79
+     }
+    },
+    {
+     "question": "How is the total squared error calculated?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.716,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "How is the total squared error calculated?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.28
+     }
+    },
+    {
+     "question": "What is the main idea of this lecture?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.412,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What is the main idea of this lecture?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.04
+     }
+    },
+    {
+     "question": "Which is better, a large or a small learning rate?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.754,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Which is better, a large or a small learning rate?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.96
+     }
+    },
+    {
+     "question": "When should the learning rate be kept small?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.551,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "When should the learning rate be kept small?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.07
+     }
+    },
+    {
+     "question": "What analogy is used to explain gradient descent?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.766,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What analogy is used to explain gradient descent?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 11.36
+     }
+    },
+    {
+     "question": "What is the difference between a derivative and a partial derivative?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.643,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What is the difference between a derivative and a partial derivative?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 13.27
+     }
+    },
+    {
+     "question": "What does the forward pass do?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.748,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "What does the forward pass do?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 10.19
+     }
+    },
+    {
+     "question": "Why does the lecturer call the chain rule a masterstroke?",
+     "expected": "content",
+     "got": "content",
+     "correct": true,
+     "slots_correct": null,
+     "decision": {
+      "route": "content",
+      "confidence": 0.633,
+      "classifier": "logistic-regression (unmasked)",
+      "predicted": "content",
+      "text_classified": "Why does the lecturer call the chain rule a masterstroke?",
+      "temporal": null,
+      "attribute": null,
+      "reason": "content question",
+      "latency_ms": 12.38
+     }
+    }
+   ]
+  }
+ }
+}

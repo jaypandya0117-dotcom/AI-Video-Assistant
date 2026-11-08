@@ -146,3 +146,13 @@ def test_router_works_with_fake_attribute_graph():
     decision = QueryRouter(FixedClassifier(Route.ATTRIBUTE), index).route("Which activation functions are non-linear?")
     assert decision.route == Route.ATTRIBUTE
     assert (decision.attribute.concepts, decision.attribute.attributes) == (["activation function"], ["non linear"])
+
+
+def test_property_label_does_not_hide_an_ordinal():
+    extraction = WindowExtraction(entities=[
+        ExtractedEntity(name="RNN", mentions=["RNN"]),
+        ExtractedEntity(name="Example", mentions=["example"], attributes=["second"]),
+    ])
+    index = GraphIndex(_graph(["An RNN here.", "A second example.", "The RNN again."], extraction))
+    spec = temporal_spec(find_terms("What happens after the second mention of RNN?", index), index)
+    assert (spec.anchor, spec.ordinal) == ("RNN", 2)

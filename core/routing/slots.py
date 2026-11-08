@@ -29,9 +29,10 @@ _FILLER = frozenset("""
 
 
 def _cue_tokens(terms: QuestionTerms) -> list[tuple[int, str]]:
-    """Lower-cased plain words outside entity/label spans ('first' in 'first hidden
-    neuron' is part of a name, not an ordinal)."""
-    covered = terms.covered()
+    """Lower-cased plain words outside entity/category names ('first' in 'first hidden
+    neuron' is part of a name, not an ordinal). Property labels do not hide cue words:
+    an extracted property 'second' must not swallow 'the second mention'."""
+    covered = terms.covered(("entity", "concept"))
     return [(i, squash(t)) for i, t in enumerate(terms.tokens) if i not in covered]
 
 
