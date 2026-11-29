@@ -1,7 +1,6 @@
 from dotenv import load_dotenv
 load_dotenv()
-from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
+from core.transcriber import transcribe_source
 from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 from core.rag_engine import build_rag_chain, ask_question
@@ -13,9 +12,8 @@ os.environ["PATH"] += os.pathsep + r"D:\MTech\Minor_project\ffmpeg-9.0.1-essenti
 def run_pipeline(source :str, language :str = "english") -> dict:
     print("starting AI Video Assistant")
 
-    chunks = process_input(source)
-
-    transcript = transcribe_all(chunks,language)
+    transcript_data = transcribe_source(source, language)
+    transcript = transcript_data.text
     print(f"raw transcription (first 300 characters ) {transcript[:300]}")
 
     title = generate_title(transcript)
@@ -27,11 +25,12 @@ def run_pipeline(source :str, language :str = "english") -> dict:
     decisions = extract_key_decisions(transcript)
     questions = extract_questions(transcript)
     
-    rag_chain = build_rag_chain(transcript)
+    rag_chain = build_rag_chain(transcript_data)
 
     return {
         "title": title,
         "transcript": transcript,
+        "transcript_data": transcript_data,
         "summary": summary,
         "action_items": action_item,
         "key_decisions": decisions,

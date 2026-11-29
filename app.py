@@ -3,11 +3,10 @@ from dotenv import load_dotenv
 load_dotenv()
 import os
 
-from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
+from core.transcriber import transcribe_source
 from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
-from core.rag_engine import build_rag_chain, ask_question
+from core.rag_engine import answer_question, build_rag_chain, describe_route
 
 os.environ["PATH"] += os.pathsep + r"D:\MTech\Minor_project\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin"
 
@@ -16,18 +15,19 @@ os.environ["PATH"] += os.pathsep + r"D:\MTech\Minor_project\ffmpeg-9.0.1-essenti
 # Pipeline
 # ----------------------------------------------------------------------------
 def run_pipeline(source: str, language: str = "english") -> dict:
-    chunks = process_input(source)
-    transcript = transcribe_all(chunks, language)
+    transcript_data = transcribe_source(source, language)
+    transcript = transcript_data.text
     title = generate_title(transcript)
     summary = summarize(transcript)
     action_item = extract_action_items(transcript)
     decisions = extract_key_decisions(transcript)
     questions = extract_questions(transcript)
-    rag_chain = build_rag_chain(transcript)
+    rag_chain = build_rag_chain(transcript_data)
 
     return {
         "title": title,
         "transcript": transcript,
+        "transcript_data": transcript_data,
         "summary": summary,
         "action_items": action_item,
         "key_decisions": decisions,
@@ -200,7 +200,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown(
         '<p class="muted">Pipeline: audio extraction → ASR transcription → '
-        'summarization → extraction → RAG indexing.</p>',
+        'summarization → extraction → RAG indexing + occurrence graph → query routing.</p>',
         unsafe_allow_html=True,
     )
 
@@ -230,7 +230,7 @@ if run_clicked:
             try:
                 st.write("📝 Transcribing…")
                 st.write("🧠 Summarizing & extracting insights…")
-                st.write("📚 Building RAG index…")
+                st.write("📚 Building RAG index and occurrence graph…")
                 result = run_pipeline(source.strip().strip('"').strip("'"), language)
                 st.session_state.result = result
                 status.update(label="✅ Done!", state="complete", expanded=False)
@@ -284,11 +284,16 @@ if result:
 
     with tab_chat:
         st.markdown('<p class="muted">Ask anything about this video — answers are grounded in the transcript.</p>', unsafe_allow_html=True)
+        graph_note = getattr(result["rag_chain"], "graph_note", "")
+        if graph_note:
+            st.info(graph_note)
         st.write("")
 
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
+                if msg.get("route"):
+                    st.caption(f"🧭 {msg['route']}")
 
         question = st.chat_input("Ask a question about the video…")
         if question:
@@ -297,10 +302,19 @@ if result:
                 st.write(question)
 
             with st.chat_message("assistant"):
-                with st.spinner("Thinking…"):
-                    answer = ask_question(result["rag_chain"], question)
-                st.write(answer)
-            st.session_state.messages.append({"role": "assistant", "content": answer})
+                try:
+                    with st.spinner("Thinking…"):
+                        response = answer_question(result["rag_chain"], question)
+                except Exception as e:  # e.g. LLM quota exhausted
+                    st.error(f"Could not answer: {e}")
+                    st.session_state.messages.pop()  # let the user ask again
+                else:
+                    route = describe_route(response)
+                    st.write(response.answer)
+                    st.caption(f"🧭 {route}")
+                    st.session_state.messages.append(
+                        {"role": "assistant", "content": response.answer, "route": route}
+                    )
 
 else:
     st.markdown(

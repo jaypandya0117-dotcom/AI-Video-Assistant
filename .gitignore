@@ -19,6 +19,7 @@ chroma_db/
 *.m4a
 downloads/
 outputs/
+transcripts/
 *.pdf
 
 # OS / editor

@@ -46,13 +46,16 @@ def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list:
         chunks.append(chunk_path)
     return chunks
 
-def process_input(source: str) -> list:
+def prepare_audio(source: str) -> str:
+    """Return a local WAV path for a YouTube URL or a local media file."""
     if source.startswith("http://") or source.startswith("https://"):
         print("Detected YouTube URL. Downloading audio...")
-        wav_path = download_youtube_audio(source)
-    else:
-        print("Detected local file. Converting to WAV...")
-        wav_path = convert_to_wav(source)
+        return download_youtube_audio(source)
+    print("Detected local file. Converting to WAV...")
+    return convert_to_wav(source)
+
+def process_input(source: str) -> list:
+    wav_path = prepare_audio(source)
 
     print("Chunking audio...")
     chunks = chunk_audio(wav_path)
